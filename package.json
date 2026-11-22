@@ -1,0 +1,30 @@
+{
+  "name": "rag",
+  "version": "1.0.0",
+  "description": "rag system",
+  "keywords": [
+    "rag"
+  ],
+  "homepage": "https://github.com/steninxavier/RAG_Pipeline#readme",
+  "bugs": {
+    "url": "https://github.com/steninxavier/RAG_Pipeline/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/steninxavier/RAG_Pipeline.git"
+  },
+  "author": "Stenin Xavier",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "dependencies": {
+    "@qdrant/js-client-rest": "^1.20.0",
+    "dotenv": "^18.0.10",
+    "openai": "^7.62.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.6"
+  }
+}
