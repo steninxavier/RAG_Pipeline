@@ -2,9 +2,7 @@ import { createContext } from "./createContext.ts";
 import { getEmbedding } from "./embedding.ts";
 import { generateResponse } from "./generateResponse.ts";
 import { retrieveChunks } from "./retrieveChunks.ts";
-const query =
-  "i am getting two results when i search who is mohanlal and prithivraj?. but when  i search i am getting only one result when i search who is prithivraj and mohanlal?";
-
+const query = "who are mohanlal and prithivraj?"
 const [embedding] = await getEmbedding([query]);
 
 const releventChunks = await retrieveChunks(embedding);
