@@ -1,12 +1,15 @@
 import { createContext } from "./createContext.ts";
 import { getEmbedding } from "./embedding.ts";
 import { generateResponse } from "./generateResponse.ts";
+import { retrieveBM25 } from "./retrieveBM25.ts";
 import { retrieveChunks } from "./retrieveChunks.ts";
-const query = "who are mohanlal and prithivraj?"
-const [embedding] = await getEmbedding([query]);
-
-const releventChunks = await retrieveChunks(embedding);
+import { rrf } from "./rrf.ts";
+const query = "is prithivraj directed a movie of mohanlal?";
+const [vectorChunks, bm25Chunks] = await Promise.all([
+  getEmbedding([query]).then(([embedding]) => retrieveChunks(embedding)),
+  retrieveBM25(query),
+]);
+const releventChunks: any = rrf([vectorChunks, bm25Chunks], 3);
 const context = createContext(releventChunks);
-
 const response = await generateResponse(query, context);
 console.log(response.output_text);

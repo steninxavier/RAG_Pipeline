@@ -3,6 +3,10 @@ import "dotenv/config";
 export const openai = new OpenAI({
   apiKey: process.env.OPEN_AI_API_KEY,
 });
+export const DOCUMENTS_PATHS = [
+  "./src/docs/prithivraj.txt",
+  "./src/docs/mohanlal.txt",
+];
 
 export const EMBEDDING_MODEL = "text-embedding-3-small";
 export const DIMENSIONS = 1536;

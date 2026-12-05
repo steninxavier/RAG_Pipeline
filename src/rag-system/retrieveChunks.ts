@@ -9,7 +9,7 @@ export async function retrieveChunks(embedding: number[]): Promise<any> {
   const results = await client.query("film_star", {
     query: embedding,
     with_payload: true,
-    limit: 5,
+    limit: 3,
   });
   return results.points;
 }

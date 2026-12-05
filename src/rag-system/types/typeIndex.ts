@@ -9,3 +9,7 @@ interface Context {
   filePath: string;
   paragraphIndex: number;
 }
+export interface BM25Chunk {
+  payload: Context;
+  tokens: string[];
+}

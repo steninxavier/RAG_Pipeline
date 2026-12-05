@@ -21,7 +21,7 @@ export async function storeEmbeddings(
   const points = chunks.map((chunk, index) => ({
     id: randomUUID(),
     vector: embeddings[index],
-    payload: { text: chunk, filePath: filePath, paragraphIndex: randomUUID() },
+    payload: { text: chunk, filePath: filePath, paragraphIndex: index + 1 },
   }));
   await client.upsert("film_star", { points });
 }
