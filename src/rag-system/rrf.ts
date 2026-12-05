@@ -1,4 +1,6 @@
-export function rrf(resultsList: any[], k = 3) {
+import type { ScoredChunk } from "./types/typeIndex.ts";
+
+export function rrf(resultsList: ScoredChunk[][], k = 3): ScoredChunk[] {
   const c = 60; // constant value for RRF
   const fusedResults = new Map();
   for (const results of resultsList) {

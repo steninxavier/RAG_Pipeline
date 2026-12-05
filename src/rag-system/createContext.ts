@@ -1,6 +1,6 @@
-import type { RelevantChunk } from "./types/typeIndex.ts";
+import type { ScoredChunk } from "./types/typeIndex.ts";
 
-export function createContext(releventChunks: RelevantChunk[]) {
+export function createContext(releventChunks: ScoredChunk[]): string {
   const context = releventChunks
     .map((chunk) => {
       const { text, filePath, paragraphIndex } = chunk.payload;
